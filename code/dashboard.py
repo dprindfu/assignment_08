@@ -84,13 +84,15 @@ if why.open:
             with col:
                 st.metric(reason, int(counts[reason]))
 
-        fig = make_heatmap(reason_table(visits, shop), f"Visits by reason and hour: {choice}")
+        fig = make_heatmap(
+            reason_table(visits, shop), f"Visits by reason and hour: {choice}")
         st.pyplot(fig)
         close(fig)
 
         left, right = st.columns(2)
         with left:
-            st.plotly_chart(make_trend(monthly_sales(shown, "reason"), "reason", "orders"))
+            st.plotly_chart(
+                make_trend(monthly_sales(shown, "reason"), "reason", "orders"))
         with right:
             fig = make_violin(shown, "reason")
             st.pyplot(fig)
@@ -127,6 +129,7 @@ if next_shop.open:
         st.plotly_chart(make_choropleth(zips, scores, "score", "Site score", shops))
 
         winner = scores.iloc[0]
-        st.success(f"Open shop #4 in ZIP {winner['zip']}: {int(winner['visits']):,} visits, "
+        st.success(
+            f"Open shop #4 in ZIP {winner['zip']}: {int(winner['visits']):,} visits, "
                    f"{winner['ours_km']:.1f} km from the nearest Salt City shop.")
         st.dataframe(scores.head(10), hide_index=True)

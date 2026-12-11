@@ -48,7 +48,8 @@ def busy_table(orders: pd.DataFrame, shop: str | None = None) -> pd.DataFrame:
         hour=orders["timestamp"].dt.hour,
     )
 
-    table = orders.pivot_table(index="day", columns="hour", values="order_id", aggfunc="count", fill_value=0)
+    table = orders.pivot_table(
+        index="day", columns="hour", values="order_id", aggfunc="count", fill_value=0)
     return table.reindex(index=DAY_NAMES, columns=OPEN_HOURS, fill_value=0)
 
 
@@ -136,7 +137,6 @@ def demand_by_zip(visits: pd.DataFrame) -> pd.DataFrame:
           .rename_axis("zip")
           .reset_index(name="visits")
         )
-
 
 
 def site_scores(demand: pd.DataFrame, zips: gpd.GeoDataFrame,

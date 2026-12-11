@@ -31,7 +31,7 @@ def make_heatmap(table: pd.DataFrame, title: str) -> Figure:
     - `sns.heatmap(table, ax=ax, cmap="YlOrBr", linewidths=0.5)`
     - Title it, label the x axis "Hour of the day", blank the y label, return `fig`.
     """
-    fig, ax = plt.subplots(figsize = (11, 3.6))
+    fig, ax = plt.subplots(figsize=(11, 3.6))
     sns.heatmap(table, ax=ax, cmap="YlOrBr", linewidths=0.5)
     ax.set_title(title)
     ax.set_xlabel("Hour of the day")
@@ -142,7 +142,9 @@ def make_choropleth(zips: gpd.GeoDataFrame, table: pd.DataFrame, column: str,
         fig.add_scattermap(lat=shops["lat"], lon=shops["lon"], text=shops["shop"],
                            mode="markers",
                            marker={"size": 11,
-                                   "color": shops["kind"].map({"ours": "green", "rival": "red"})},
+                                   "color":
+                                    shops["kind"].map
+                                    ({"ours": "green", "rival": "red"})},
                            name="shops")
     return fig
 

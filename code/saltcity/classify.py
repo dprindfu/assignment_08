@@ -38,7 +38,7 @@ from .settings import (  # noqa: F401  (OTHER: the baseline never uses it — ye
 
 WORK_STARTS_BY = 10.0     # hour: weekday visits before this are the commute in
 WORK_ENDS_BY = 15.5       # hour: weekday visits before this are during work
-EVENING_ENDS_BY = 19.5 # hour: weekday visits before this are the commute home
+EVENING_ENDS_BY = 19.5  # hour: weekday visits before this are the commute home
 NEAR_HOME_MAX = 3
 NEAR_WORK_MAX = 1.5
 MAX_DETOUR_ON_COMMUTE = 1.5

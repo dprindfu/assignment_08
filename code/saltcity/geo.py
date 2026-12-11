@@ -54,7 +54,8 @@ def points_in_zips(frame: pd.DataFrame, lat: str, lon: str,
       so the missing rows come back as NaN.
     """
     rows = frame.dropna(subset=[lat, lon])
-    points = gpd.GeoDataFrame(rows, geometry=gpd.points_from_xy(rows[lon], rows[lat]), crs=LATLON_CRS)
+    points = gpd.GeoDataFrame(
+        rows, geometry=gpd.points_from_xy(rows[lon], rows[lat]), crs=LATLON_CRS)
     join = gpd.sjoin(points, zips[["zip", "geometry"]], how="left", predicate="within")
     z = join["zip"]
     return z[~z.index.duplicated(keep="first")].reindex(frame.index)
@@ -73,8 +74,10 @@ def add_zips(customers: pd.DataFrame, zips: gpd.GeoDataFrame) -> pd.DataFrame:
       `work_zip` the same with the work columns.
     """
     customers_copy = customers.copy()
-    customers_copy['home_zip'] = points_in_zips(customers_copy, "home_lat", "home_lon", zips)
-    customers_copy["work_zip"] = points_in_zips(customers_copy, "work_lat", "work_lon", zips)
+    customers_copy['home_zip'] = points_in_zips(
+        customers_copy, "home_lat", "home_lon", zips)
+    customers_copy["work_zip"] = points_in_zips(
+      customers_copy, "work_lat", "work_lon", zips)
     return customers_copy
 
 
